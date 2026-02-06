@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Location Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Restaurant Location Success Predictor</h1>
+
+    <form id="predictionForm">
+        <input type="number" placeholder="Population Density" id="population_density" required>
+        <input type="number" placeholder="Average Income" id="average_income" required>
+        <input type="number" placeholder="Competitor Count" id="competitor_count" required>
+        <input type="number" placeholder="Footfall" id="footfall" required>
+        <input type="number" placeholder="Nearby Amenities" id="nearby_amenities" required>
+        <input type="number" placeholder="Restaurant Type (0/1)" id="restaurant_type" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

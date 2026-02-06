@@ -1,0 +1,6 @@
+# Optional global requirements
+fastapi
+uvicorn
+numpy
+scikit-learn
+pydantic
