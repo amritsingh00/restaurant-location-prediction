@@ -1,6 +1,7 @@
 # Optional global requirements
 fastapi
 uvicorn
+gunicorn
 numpy
 scikit-learn
 pydantic
