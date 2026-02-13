@@ -1,24 +1,40 @@
-document.getElementById("predictionForm").addEventListener("submit", async function (e) {
-    e.preventDefault();
 
-    const data = {
-        population_density: parseFloat(document.getElementById("population_density").value),
-        average_income: parseFloat(document.getElementById("average_income").value),
-        competitor_count: parseInt(document.getElementById("competitor_count").value),
-        footfall: parseInt(document.getElementById("footfall").value),
-        nearby_amenities: parseInt(document.getElementById("nearby_amenities").value),
-        restaurant_type: parseInt(document.getElementById("restaurant_type").value)
-    };
+import React, { useEffect, useState } from 'react';
 
-    const response = await fetch("http://127.0.0.1:8000/predict", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-    });
+function App() {
+  const [apiStatus, setApiStatus] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    const result = await response.json();
-    document.getElementById("result").innerText =
-        "Prediction: " + result.prediction;
-});
+  useEffect(() => {
+    fetchHealthCheck();
+  }, []);
+
+  const fetchHealthCheck = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/');
+      const data = await response.json();
+      setApiStatus(data);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error connecting to backend:', error);
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <h1>Restaurant Location Prediction</h1>
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <div>
+          <p>Status: {apiStatus.status}</p>
+          <p>Timestamp: {apiStatus.timestamp}</p>
+          <p>Version: {apiStatus.version}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
