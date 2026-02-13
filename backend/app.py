@@ -22,10 +22,18 @@ class RestaurantInput(BaseModel):
     footfall: int
     nearby_amenities: int
     restaurant_type: int  # encoded (e.g., 0 = Cafe, 1 = Restaurant)
+from fastapi import FastAPI
+from datetime import datetime
+
+app = FastAPI()
 
 @app.get("/")
 def health_check():
-    return {"status": "API is running successfully"}
+    return {
+        "status": "API is running successfully",
+        "timestamp": datetime.now().isoformat(),
+        "version": "1.0.0"
+    }
 
 @app.post("/predict")
 def predict_location(data: RestaurantInput):
